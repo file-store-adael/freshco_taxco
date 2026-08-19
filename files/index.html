@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>freshCo Taxco · Menú Digital</title>
+<meta name="description" content="Menú digital de freshCo Taxco — bowls, brunch y bebidas frescas en el corazón de Taxco de Alarcón, Guerrero.">
+<meta name="theme-color" content="#33472A">
+
+<!-- Open Graph / compartir -->
+<meta property="og:title" content="freshCo Taxco · Menú Digital">
+<meta property="og:description" content="Bowls, brunch y bebidas frescas en el corazón de Taxco. Consulta el menú desde tu celular.">
+<meta property="og:type" content="website">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ TOPBAR ============ -->
+  <div class="topbar">
+    <button class="icon-btn" id="btnBack" style="visibility:hidden;" aria-label="Regresar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="topbar-title" id="topbarTitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C9 2 6.5 4 6.5 7.5c0 4 3 6 3 6"/><path d="M12 2c3 0 5.5 2 5.5 5.5 0 4-3 6-3 6"/><path d="M12 22V13"/></svg>
+      <span>freshCo</span>
+    </div>
+    <button class="icon-btn" id="btnSearchTop" aria-label="Buscar en el menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-logo">fresh<span>Co</span></div>
+      <div class="hero-sub">Café &amp; Restaurante</div>
+
+      <div class="hero-photo">
+        <div class="leaf-deco l1">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17 1.05.3 1.75.3C15 20 20 15 20 3c-2.5 2.5-5.5 2.5-8 2.5-3 0-5 1-5 4 0 2.5 2 3.5 3.5 3.5 3 0 5-2 6.5-5"/></svg>
+        </div>
+        <div class="leaf-deco l2">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17 1.05.3 1.75.3C15 20 20 15 20 3c-2.5 2.5-5.5 2.5-8 2.5-3 0-5 1-5 4 0 2.5 2 3.5 3.5 3.5 3 0 5-2 6.5-5"/></svg>
+        </div>
+        <svg class="hero-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10h16l-1.2 8.4A2 2 0 0 1 17 20H7a2 2 0 0 1-2-1.6L4 10Z"/>
+          <path d="M4 10a8 8 0 0 1 16 0"/>
+          <path d="M9 6V4M12 6V3M15 6V4"/>
+        </svg>
+        <div class="hero-photo-caption" id="heroCaption">Bowls &amp; más — foto real pendiente de configurar</div>
+      </div>
+
+      <p class="hero-pitch" id="heroPitch">Bowls, brunch y bebidas frescas en el corazón de Taxco.</p>
+
+      <button class="cta-primary" id="btnVerMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.2 8.4A2 2 0 0 1 17 20H7a2 2 0 0 1-2-1.6L4 10Z"/><path d="M4 10a8 8 0 0 1 16 0"/></svg>
+        Ver menú
+      </button>
+
+      <div class="quick-grid">
+        <button class="quick-card" data-nav="ubicacion">
+          <div class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg></div>
+          <b>Ubicación</b>
+          <small>Cómo llegar</small>
+        </button>
+        <button class="quick-card" id="qcInstagram">
+          <div class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></div>
+          <b>Instagram</b>
+          <small id="qcInstaHandle">@freshco_taxco</small>
+        </button>
+        <button class="quick-card" data-nav="contacto">
+          <div class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+          <b>Contacto</b>
+          <small>WhatsApp y más</small>
+        </button>
+        <button class="quick-card" data-nav="resenas">
+          <div class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 6.5 7 .9-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-.9Z"/></svg></div>
+          <b>Reseñas</b>
+          <small>Opiniones en Google</small>
+        </button>
+      </div>
+
+      <div class="info-card">
+        <h3>Sobre freshCo</h3>
+        <div class="info-row"><span>Ubicación</span><span id="infoAddress">—</span></div>
+        <div class="info-row"><span>Horario</span><span id="infoHoursToday">—</span></div>
+        <div class="info-row"><span>Categoría</span><span>Bowls · Brunch · Vegetariano</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="view" id="view-menu">
+    <div class="section-head">
+      <h2>Menú</h2>
+      <p>Explora nuestras categorías y encuentra tu favorito.</p>
+    </div>
+
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar en el menú...">
+    </div>
+
+    <div class="chip-row" id="chipRow"></div>
+
+    <div id="menuContent"></div>
+  </section>
+
+  <!-- ============ RESEÑAS ============ -->
+  <section class="view" id="view-resenas">
+    <div class="section-head">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <p>Reseñas de Google</p>
+    </div>
+
+    <div class="rating-card" id="ratingCard"></div>
+
+    <div id="reviewsList"></div>
+
+    <button class="link-btn" id="btnGoogleProfile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+      Ver todas las reseñas en Google
+    </button>
+  </section>
+
+  <!-- ============ UBICACIÓN ============ -->
+  <section class="view" id="view-ubicacion">
+    <div class="section-head">
+      <h2>Ubicación</h2>
+      <p>Visítanos en el centro de Taxco</p>
+    </div>
+
+    <div class="map-card">
+      <span class="map-pin-pulse"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+    </div>
+
+    <div class="info-card">
+      <h3>Dirección</h3>
+      <p style="margin:0 0 4px; font-size:0.9rem;" id="fullAddress">—</p>
+      <p style="margin:0; font-size:0.78rem; color:var(--ink-soft);">Coordenadas verificadas en Google Maps</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Horarios</h3>
+      <div id="hoursList"></div>
+    </div>
+
+    <button class="link-btn" id="btnOpenMaps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.5-2V4L9 6m0 14l6-2m-6 2V6m6 12 5.5 2V6L15 4m0 14V4m0 0-6 2"/></svg>
+      Abrir en Google Maps
+    </button>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="view" id="view-contacto">
+    <div class="section-head">
+      <h2>Contacto</h2>
+      <p>Escríbenos o visítanos</p>
+    </div>
+
+    <div class="contact-list" id="contactList"></div>
+
+    <div class="info-card" style="margin-top:20px;">
+      <h3>Instagram</h3>
+      <div class="info-row"><span>Usuario</span><span id="igHandle2">—</span></div>
+      <div class="info-row"><span>Seguidores</span><span id="igFollowers">—</span></div>
+      <button class="link-btn" id="btnOpenInstagram" style="margin-top:14px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+        Ver Instagram
+      </button>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+    Inicio
+  </button>
+  <button class="nav-btn" data-nav="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.2 8.4A2 2 0 0 1 17 20H7a2 2 0 0 1-2-1.6L4 10Z"/><path d="M4 10a8 8 0 0 1 16 0"/></svg>
+    Menú
+  </button>
+  <button class="nav-btn" data-nav="resenas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.5 7 .9-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-.9Z"/></svg>
+    Reseñas
+  </button>
+  <button class="nav-btn" data-nav="ubicacion">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+    Ubicación
+  </button>
+  <button class="nav-btn" data-nav="contacto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+    Contacto
+  </button>
+</nav>
+
+<button class="top-fab" id="topFab" aria-label="Regresar arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ MODAL PRODUCTO ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-drag"></div>
+    <div class="modal-image" id="modalImage"></div>
+    <div class="modal-body">
+      <h3 id="modalName"></h3>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div id="modalOptions"></div>
+      <button class="modal-close-btn" id="modalCloseBtn">Regresar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
